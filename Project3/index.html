@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 3: Textured Model Viewer</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #26262b;
+                 font: 14px/1.4 system-ui, sans-serif; color: #eee; }
+    #canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    #panel { position: absolute; top: 12px; left: 12px; padding: 10px 12px; min-width: 380px;
+             background: rgba(50, 50, 50, 0.5); border-radius: 6px; }
+    #panel label { display: block; margin-bottom: 8px; }
+    #panel .hint { margin-top: 8px; font-size: 8px; color: #bbb; }
+    #panel .credits { margin-top: 6px; max-width: 260px; font-size: 8px; color: #999; }
+    #panel .credits a { color: #9cf; }
+    #status { margin-top: 6px; font-size: 8px; color: #9cf; }
+    #error { position: absolute; inset: 0; margin: auto; width: min(560px, 90%); height: fit-content;
+             padding: 16px; background: #5a1d1d; border: 1px solid #c44; border-radius: 6px;
+             white-space: pre-wrap; font-family: ui-monospace, monospace; }
+    #levels { display: block; font-size: 14px; font-family: 'Courier New'; color: #00ff00; line-height: 8px}
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="panel">
+    <label>
+      Model
+      <select id="model-select">
+        <option value="spot" selected>Spot the cow</option>
+        <option value="teapot">Utah teapot</option>
+      </select>
+    </label>
+    <button id="reset-view" type="button">Reset view</button>
+    <div id="status"></div>
+    <div class="hint">Drag: orbit · Shift/right-drag: pan · Wheel: zoom · R: reset</div>
+    <div class="credits">
+      Spot: Keenan Crane, public domain
+      (<a href="https://www.cs.cmu.edu/~kmcrane/Projects/ModelRepository/" target="_blank" rel="noopener">model repository</a>).<br>
+      Teapot and bricks: Univ. of Utah
+      <a href="https://graphics.cs.utah.edu/courses/cs4600/fall2026/?prj=4" target="_blank" rel="noopener">CS 4600</a>
+      (Cem Yuksel); Martin Newell's 1975 Utah teapot.
+    </div>
+    <div id="levels">
+      <!-- TODO (UI controls): add inputs for your light settings here. -->
+      <h4>Press keys 1-4 to activate levels</h4>
+      <div id="level1-controls" hidden>
+        <h4>Level 1: Default Lighting</h4>
+        <div class="controls1"></div>
+      </div>
+      <div id="level2-controls" hidden>
+        <h4>Level 2: Lighting Controls</h4>
+        <div class="controls2">
+          <h4>Ambient Light</h4>
+          <label>
+            Color
+            <input type="color" id="ambientColorHtml">
+          </label>
+          <label>
+            Intensity
+            <input type="range" id="ambientIntensityHtml" min="0" max="5" step="0.01">
+          </label>
+        </div>
+        <div class="controls2">
+          <h4>Directional Light</h4>
+          <label>
+            Color
+            <input type="color" id="directionalColorHtml">
+          </label>
+          <label>
+            XDir.
+            <input type="range" id="directionalXHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            YDir.
+            <input type="range" id="directionalYHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            ZDir.
+            <input type="range" id="directionalZHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            Intensity
+            <input type="range" id="directionalIntensityHtml" min="0" max="5" step="0.01">
+          </label>
+        </div>
+        <div class="controls2">
+          <h4>Point Light</h4>
+          <label>
+            Color
+            <input type="color" id="pointColorHtml">
+          </label>
+          <label>
+            XPos.
+            <input type="range" id="pointXHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            YPos.
+            <input type="range" id="pointYHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            ZPos.
+              <input type="range" id="pointZHtml" min="-5" max="5" step="0.01">
+          </label>
+          <label>
+            Intensity
+            <input type="range" id="pointIntensityHtml" min="0" max="5" step="0.01">
+          </label>
+        </div>
+      </div>
+      <div id="level3-controls" hidden>
+        <h4>Level 3: Pre-Rave Mode (Manual Timing)</h4>
+        <div class="controls3">
+          <label>Time</label>
+            <input type="range" id="audioTimeHtml" min="0" max="1" step="0.0001" value="0">
+          </label>
+          <div id="audioTimeHtmlDisplay">Time: 0.0000s</div>
+        </div>
+      </div>
+      <div id="level4-controls" hidden>
+        <h4>Level 4: Rave Mode (Warning: Flashing Lights)</h4>
+    </div>
+  </div>
+
+  <div id="error" hidden></div>
+
+  <!-- gl-matrix is a classic script: it runs first and creates the global `glMatrix`.
+       Module scripts (below) always run after classic scripts like this one. -->
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
